@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo de estudo (NÃO oficial) · Descongele o Natal</title>
+<meta name="description" content="Protótipo NÃO oficial, feito para estudo de design e criação de conteúdo. Não é o site da Coca-Cola e não tem ligação com a marca.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23e10915%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Yellowtail&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="preload" as="image" href="img/garrafa-limpa.webp">
+<link rel="preload" as="image" href="img/garrafa-congelada.webp">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.aviso-faixa{position:fixed;inset:0 0 auto;z-index:150;height:30px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;background:#111;color:#fff;font:600 12.5px/1.2 "Satoshi",system-ui,sans-serif;letter-spacing:.02em;text-align:center;border-bottom:2px solid #ffd400}
+.aviso-faixa b{color:#ffd400;font-weight:800;text-transform:uppercase}
+.aviso-faixa .curto{display:none}
+@media (max-width:760px){.aviso-faixa .longo{display:none}.aviso-faixa .curto{display:inline}}
+.nav{top:30px}
+.aviso-entrada{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(10,4,5,.94);color:#fff;font-family:"Satoshi",system-ui,sans-serif}
+.aviso-caixa{max-width:560px;background:#171012;border:2px solid #ffd400;border-radius:18px;padding:30px 30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.aviso-selo{display:inline-block;background:#ffd400;color:#111;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.aviso-caixa h2{margin:14px 0 12px;font:400 clamp(28px,4vw,40px)/1.05 "Anton",Impact,sans-serif;text-transform:uppercase}
+.aviso-caixa p{margin:0 0 10px;font-size:15.5px;line-height:1.5;color:#eee}
+.aviso-caixa ul{margin:6px 0 18px;padding-left:20px;font-size:14.5px;line-height:1.55;color:#ddd}
+.aviso-ok{width:100%;border:0;border-radius:99px;padding:15px 20px;background:#fff;color:#111;font:700 16px "Satoshi",system-ui,sans-serif;cursor:pointer}
+.aviso-ok:hover{background:#ffd400}
+.aviso-ok:focus-visible{outline:3px solid #ffd400;outline-offset:3px}
+.lata-privado{margin:10px 0 0;font-size:13px;opacity:.85}
+</style>
+</head>
+<body class="carregando">
+<div class="aviso-faixa" role="note"><span class="longo"><b>Protótipo de estudo · não é o site oficial da Coca-Cola</b> · projeto conceitual de design, sem ligação com a marca</span><span class="curto"><b>Protótipo não oficial</b> · sem ligação com a marca</span></div>
+<div class="aviso-entrada" role="dialog" aria-modal="true" aria-labelledby="aviso-titulo">
+  <div class="aviso-caixa">
+    <span class="aviso-selo">Protótipo não oficial</span>
+    <h2 id="aviso-titulo">Este não é o site da Coca-Cola</h2>
+    <p>Este é um protótipo conceitual criado por Vitor Higino para estudo de design e criação de conteúdo.</p>
+    <ul>
+      <li>Não tem ligação, patrocínio ou aprovação da The Coca-Cola Company.</li>
+      <li>Nada é vendido e nenhum dado é coletado: o nome que você digitar fica só no seu navegador.</li>
+      <li>Promoções, presentes e entregas mostrados aqui não existem.</li>
+      <li>Imagens geradas por IA. As marcas pertencem aos seus donos.</li>
+    </ul>
+    <button class="aviso-ok" type="button" id="aviso-ok">Entendi, ver o protótipo</button>
+  </div>
+</div>
+<div class="loader" aria-hidden="true">
+  <canvas class="loader-neve"></canvas>
+  <img class="loader-logo" src="img/marca/logo-branco.svg" alt="">
+  <div class="loader-barra"><i></i></div>
+  <p class="loader-num"><b>0</b>%</p>
+  <p class="loader-script">gelando a ceia…</p>
+</div>
+<!-- Protótipo NÃO oficial, para estudo de design e criação de conteúdo. Sem ligação com The Coca-Cola Company. -->
+
+<header class="nav">
+  <a class="nav-marca" href="#topo">
+    <img class="nav-logo" src="img/marca/logo-branco.svg" alt="Coca-Cola (conceito)" width="120" height="38">
+    <span class="nav-sub">Conceito · Natal 2026</span>
+  </a>
+  <nav class="nav-links" aria-label="Seções">
+    <a href="#bebidas">Bebidas</a>
+    <a href="#lata">Sua lata</a>
+    <a href="#presente">Presente</a>
+  </nav>
+  <a class="btn btn-branco btn-pequeno" href="#lata">Monte sua lata</a>
+</header>
+
+<main id="topo">
+  <section class="hero" aria-labelledby="hero-titulo">
+    <canvas class="neve neve-tras" aria-hidden="true"></canvas>
+
+    <h1 id="hero-titulo" class="titulo">
+      <span class="titulo-script" aria-live="polite">descongele o</span>
+      <span class="titulo-gigante" aria-label="Natal"><span>N</span><span>A</span><span>T</span><span>A</span><span>L</span></span>
+    </h1>
+
+    <img class="gelo gelo-tras" src="img/gelo-2.webp" alt="" aria-hidden="true" data-prof="-0.6">
+
+    <div class="garrafa" data-prof="0.35"><div class="garrafa-in">
+      <div class="garrafa-brilho" aria-hidden="true"></div>
+      <img class="garrafa-limpa" src="img/garrafa-limpa.webp" alt="Garrafa de vidro gelada com rótulo vermelho">
+      <canvas class="garrafa-gelo" aria-hidden="true"></canvas>
+      <p class="garrafa-dica" aria-hidden="true">
+        <svg viewBox="0 0 60 40" width="54" height="36"><path d="M56 6C40 4 22 10 12 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 22l6 9 9-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>passe o mouse<br>pra descongelar</span>
+      </p>
+      <button class="recongelar" type="button" id="recongelar">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        congelar de novo
+      </button>
+    </div></div>
+
+    <img class="gelo gelo-meio" src="img/gelo-3.webp" alt="" aria-hidden="true" data-prof="1">
+    <img class="gelo gelo-frente" src="img/gelo-1.webp" alt="" aria-hidden="true" data-prof="1.8">
+    <canvas class="neve neve-frente" aria-hidden="true"></canvas>
+
+    <p class="lateral lateral-esq" aria-hidden="true">Edição de Natal · 2026</p>
+    <p class="lateral lateral-dir" aria-hidden="true">Role para ver as bebidas ↓</p>
+
+    <div class="hero-base">
+      <div class="hero-texto">
+        <p class="apoio">Gelada do jeito que a ceia pede. Descongele a garrafa, escolha a bebida e mande uma lata de presente.</p>
+        <div class="acoes">
+          <a class="btn btn-branco" href="#lata">Monte sua lata</a>
+          <a class="btn btn-linha" href="#bebidas">Ver as bebidas</a>
+        </div>
+      </div>
+      <div class="contagem" aria-label="Contagem regressiva para o Natal">
+        <p class="contagem-rotulo">Faltam para o Natal</p>
+        <div class="contagem-nums">
+          <span><b id="c-dias">--</b><small>dias</small></span>
+          <span><b id="c-horas">--</b><small>horas</small></span>
+          <span><b id="c-min">--</b><small>min</small></span>
+          <span><b id="c-seg">--</b><small>seg</small></span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 2 · Bolhas viram neve -->
+  <div class="divisa" aria-hidden="true"></div>
+
+  <section class="historia" id="historia" aria-label="Como o Natal começa">
+    <div class="historia-palco">
+      <canvas class="bolhas" aria-hidden="true"></canvas>
+      <figure class="painel painel-1"><img src="img/foto-ceia.webp" alt="Mesa de ceia de Natal com garrafas geladas" loading="lazy"></figure>
+      <figure class="painel painel-2"><img src="img/foto-brinde.webp" alt="Mãos brindando com copos de refrigerante gelado" loading="lazy"></figure>
+      <div class="frases">
+        <p class="frase frase-1">Todo ano começa <em>igual.</em></p>
+        <p class="frase frase-2">Um estalo, um gelo <em>no copo…</em></p>
+        <p class="frase frase-3"><em>…e a casa inteira</em> sabe que é Natal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · As bebidas da ceia -->
+  <section class="bebidas" id="bebidas" aria-labelledby="bebidas-titulo" aria-roledescription="carrossel">
+    <img class="gs" src="img/gelo-2.webp" alt="" aria-hidden="true" loading="lazy" data-k="0.4" data-r="18" style="--x:64%;--y:10%;--w:clamp(70px,6vw,110px);--blur:3px;--z:0">
+    <img class="gs" src="img/gelo-3.webp" alt="" aria-hidden="true" loading="lazy" data-k="0.8" data-r="-22" style="--x:13%;--y:46%;--w:clamp(90px,8vw,150px);--blur:0px;--z:3">
+    <img class="gs" src="img/gelo-1.webp" alt="" aria-hidden="true" loading="lazy" data-k="1.4" data-r="14" style="--x:82%;--y:-8%;--w:clamp(160px,15vw,260px);--blur:7px;--z:6">
+    <div class="bebidas-topo">
+      <h2 id="bebidas-titulo" class="sec-titulo">As bebidas<br>da ceia</h2>
+      <p class="bebidas-contador" aria-live="polite"><b>01</b> / 03</p>
+    </div>
+    <p class="bebida-gigante" aria-hidden="true"><span>ORIGINAL</span></p>
+    <div class="bebida-palco"><img class="bebida-img" src="img/lata-original.webp" alt="Lata vermelha gelada"></div>
+    <button class="bebida-prox" type="button" aria-label="Ver a próxima bebida">
+      <img src="img/lata-sem-acucar.webp" alt="">
+    </button>
+    <div class="bebidas-lista" role="tablist" aria-label="Escolha a bebida">
+      <i class="bebidas-pilula" aria-hidden="true"></i>
+      <button class="bebida-tab ativo" type="button" role="tab" aria-selected="true" data-i="0"><img src="img/lata-original.webp" alt=""><span>Original</span></button>
+      <button class="bebida-tab" type="button" role="tab" aria-selected="false" data-i="1"><img src="img/lata-sem-acucar.webp" alt=""><span>Sem Açúcar</span></button>
+      <button class="bebida-tab" type="button" role="tab" aria-selected="false" data-i="2"><img src="img/garrafa-limpa.webp" alt=""><span>Vidro</span></button>
+    </div>
+    <div class="bebidas-base">
+      <div>
+        <p class="bebida-nome">Original</p>
+        <p class="bebida-linha">A clássica, gelada, no centro da mesa.</p>
+      </div>
+      <div class="setas">
+        <span class="setas-dica" aria-hidden="true">arraste ou use as setas</span>
+        <button class="seta" type="button" data-dir="-1" aria-label="Bebida anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="seta" type="button" data-dir="1" aria-label="Próxima bebida"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Sua lata, seu nome -->
+  <section class="lata-sec" id="lata" aria-labelledby="lata-titulo">
+    <div class="lata-eco" aria-hidden="true"><p>MÃE · VÓ · TIO · AMOR · VOCÊ · MÃE · VÓ · TIO · AMOR · VOCÊ ·</p><p>DINDA · PAI · IRMÃ · VÔ · DINDA · PAI · IRMÃ · VÔ ·</p></div>
+    <img class="gs" src="img/gelo-2.webp" alt="" aria-hidden="true" loading="lazy" data-k="0.4" data-r="-16" style="--x:46%;--y:8%;--w:clamp(70px,6vw,110px);--blur:3px;--z:-1">
+    <img class="gs" src="img/gelo-3.webp" alt="" aria-hidden="true" loading="lazy" data-k="0.8" data-r="20" style="--x:46%;--y:74%;--w:clamp(100px,8.5vw,160px);--blur:0px;--z:3">
+    <img class="gs" src="img/gelo-1.webp" alt="" aria-hidden="true" loading="lazy" data-k="1.4" data-r="-10" style="--x:90%;--y:72%;--w:clamp(160px,15vw,260px);--blur:6px;--z:6">
+    <div class="lata-coro" aria-hidden="true">
+      <div class="mini m1" data-nome="Vó" data-e="ursos"><img src="img/lata-ursos.webp" alt=""></div>
+      <div class="mini m2" data-nome="Tio" data-e="flocos"><img src="img/lata-flocos.webp" alt=""></div>
+      <div class="mini m3" data-nome="Amor" data-e="noel"><img src="img/lata-noel.webp" alt=""></div>
+      <div class="mini m4" data-nome="Pai" data-e="caminhao"><img src="img/lata-caminhao.webp" alt=""></div>
+    </div>
+    <div class="lata-texto">
+      <h2 id="lata-titulo" class="sec-titulo">Escreva um nome<br>na lata</h2>
+      <p class="lata-apoio">Pra quem você vai servir o primeiro copo da ceia? Escolha a estampa, escreva o nome e mande de presente.</p>
+      <form class="lata-form" autocomplete="off">
+        <label class="sr-only" for="lata-campo">Nome para a lata</label>
+        <input id="lata-campo" class="campo" type="text" maxlength="12" placeholder="Digite um nome" spellcheck="false">
+        <button class="btn btn-branco" type="submit">Girar a lata</button>
+      </form>
+      <p class="lata-privado">Protótipo: nada é enviado, o nome fica só no seu navegador.</p>
+      <div class="estampas" role="radiogroup" aria-label="Estampa da lata">
+        <button class="estampa ativo" type="button" role="radio" aria-checked="true" data-e=""><span class="estampa-thumb"></span><span>Clássica</span></button>
+        <button class="estampa" type="button" role="radio" aria-checked="false" data-e="flocos"><span class="estampa-thumb"><img src="img/estampa-flocos.webp" alt=""></span><span>Flocos</span></button>
+        <button class="estampa" type="button" role="radio" aria-checked="false" data-e="ursos"><span class="estampa-thumb"><img src="img/estampa-ursos.webp" alt=""></span><span>Ursos</span></button>
+        <button class="estampa" type="button" role="radio" aria-checked="false" data-e="noel"><span class="estampa-thumb"><img src="img/estampa-noel.webp" alt=""></span><span>Noel</span></button>
+        <button class="estampa" type="button" role="radio" aria-checked="false" data-e="caminhao"><span class="estampa-thumb"><img src="img/estampa-caminhao.webp" alt=""></span><span>Caminhão</span></button>
+      </div>
+      <button id="lata-enviar" class="lata-enviar" type="button">
+        <span class="lata-enviar-txt">Enviar de presente<small>a gente leva até quem você ama</small></span>
+        <span class="lata-enviar-seta" aria-hidden="true">→</span>
+      </button>
+    </div>
+    <div class="lata-palco">
+      <div class="lata-halo" aria-hidden="true"></div>
+      <div class="lata">
+        <img src="img/lata-nome.webp" alt="Lata vermelha com nome personalizado">
+        <div class="lata-rotulo" aria-hidden="true"><span class="lata-nome">Mãe</span></div>
+        <div class="lata-brilho" aria-hidden="true"></div>
+      </div>
+      <p class="lata-dica" aria-hidden="true">sua lata ↓</p>
+    </div>
+  </section>
+
+  <!-- 5 · Presente a caminho -->
+  <section class="presente" id="presente" aria-labelledby="presente-titulo">
+    <div class="mapa" aria-hidden="true">
+      <img class="mapa-img" src="img/mapa-brasil.webp" alt="" loading="lazy" decoding="async">
+      <svg class="mapa-rota" viewBox="0 0 1200 670" preserveAspectRatio="none">
+        <path class="rota-sombra" d="M430 190 Q 640 110 860 250 Q 812 335 700 340 Q 640 405 720 470 Q 712 552 620 590"/>
+        <path class="rota-linha" d="M430 190 Q 640 110 860 250 Q 812 335 700 340 Q 640 405 720 470 Q 712 552 620 590"/>
+      </svg>
+      <div class="pino" style="--x:35.83%;--y:28.36%" data-x="430" data-y="190"><i></i><span>Norte</span></div>
+      <div class="pino" style="--x:71.67%;--y:37.31%" data-x="860" data-y="250"><i></i><span>Nordeste</span></div>
+      <div class="pino pino-esq" style="--x:58.33%;--y:50.75%" data-x="700" data-y="340"><i></i><span>Centro-Oeste</span></div>
+      <div class="pino" style="--x:60%;--y:70.15%" data-x="720" data-y="470"><i></i><span>Sudeste</span></div>
+      <div class="pino pino-fim" style="--x:51.67%;--y:88.06%" data-x="620" data-y="590"><i></i><span>Sul</span></div>
+      <img class="mapa-pacote recorte" src="img/caixa-vermelho.webp" alt="">
+    </div>
+    <div class="presente-veu" aria-hidden="true"></div>
+    <div class="presente-papel" aria-hidden="true"></div>
+    <div class="presente-topo">
+      <h2 id="presente-titulo" class="sec-titulo"><span class="marca-texto">Presente</span><br>a caminho</h2>
+      <p class="presente-status" aria-live="polite">Aperte o play e acompanhe a entrega.</p>
+    </div>
+    <div class="pacote recorte" aria-hidden="true">
+      <img class="pacote-aberto" src="img/caixa-aberta.webp" alt="">
+      <img class="pacote-lata" src="img/lata-original.webp" alt="">
+      <img class="pacote-frente" src="img/caixa-aberta.webp" alt="">
+      <img class="pacote-fechado" src="img/caixa-vermelho.webp" alt="">
+      <div class="cartao"><b class="cartao-para">Para você</b><span>Feliz Natal!</span></div>
+    </div>
+    <p class="presente-final" aria-hidden="true"><span class="marca-texto">Entregue.</span><br><span class="marca-texto vermelho">Feliz Natal, <b class="final-nome">você</b>!</span></p>
+    <div class="flocos" aria-hidden="true"></div>
+    <div class="presente-acoes">
+      <button class="btn btn-play" id="presente-play" type="button"><i>▶</i>Enviar o presente</button>
+      <button class="btn btn-papel" id="presente-denovo" type="button" hidden>Ver de novo</button>
+      <a class="btn btn-papel" id="presente-outra" href="#lata" hidden>Mandar outra lata</a>
+    </div>
+  </section>
+
+  <!-- 6 · Contagem final -->
+  <section class="final" id="final" aria-labelledby="final-titulo">
+    <canvas class="neve-final neve-final-tras" aria-hidden="true"></canvas>
+    <div class="fc fc-g1" data-p="14" aria-hidden="true"><img src="img/gelo-2.webp" alt=""></div>
+    <h2 id="final-titulo" class="final-titulo">
+      <span class="final-script fc" data-p="18">faltam</span>
+      <span class="final-num fc" data-p="8"><b id="final-dias">--</b></span>
+      <span class="final-selo fc" data-p="30">dias pro Natal</span>
+    </h2>
+    <div class="fc fc-garrafa" data-p="22" aria-hidden="true"><img class="final-garrafa" src="img/garrafa-limpa.webp" alt=""></div>
+    <div class="fc fc-g2" data-p="34" aria-hidden="true"><img src="img/gelo-1.webp" alt=""></div>
+    <div class="fc fc-g3" data-p="60" aria-hidden="true"><img src="img/gelo-3.webp" alt=""></div>
+    <canvas class="neve-final neve-final-frente" aria-hidden="true"></canvas>
+    <div class="final-base">
+      <p class="final-apoio">Já deixa a geladeira pronta.</p>
+      <a class="topo-bt" href="#topo">
+        <span class="topo-ico" aria-hidden="true"><i>↑</i><i>↑</i></span>
+        <span class="topo-txt">Voltar ao topo</span>
+      </a>
+    </div>
+    <footer class="faixa" aria-label="Sobre o projeto">
+      <div class="faixa-trilho"><div class="faixa-grupo"><img src="img/marca/logo-branco.svg" alt="Coca-Cola (conceito)"><i aria-hidden="true">❄</i><strong>Projeto conceitual, sem ligação com a marca.</strong><i aria-hidden="true">❄</i><span>A marca aparece só para ilustrar o estudo.</span><i aria-hidden="true">❄</i><span>Site criado por Vitor Higino como estudo de design.</span><i aria-hidden="true">❄</i><span>Imagens geradas por IA. Marcas citadas pertencem aos seus donos.</span><i aria-hidden="true">❄</i></div><div class="faixa-grupo" aria-hidden="true"><img src="img/marca/logo-branco.svg" alt="Coca-Cola (conceito)"><i aria-hidden="true">❄</i><strong>Projeto conceitual, sem ligação com a marca.</strong><i aria-hidden="true">❄</i><span>A marca aparece só para ilustrar o estudo.</span><i aria-hidden="true">❄</i><span>Site criado por Vitor Higino como estudo de design.</span><i aria-hidden="true">❄</i><span>Imagens geradas por IA. Marcas citadas pertencem aos seus donos.</span><i aria-hidden="true">❄</i></div><div class="faixa-grupo" aria-hidden="true"><img src="img/marca/logo-branco.svg" alt="Coca-Cola (conceito)"><i aria-hidden="true">❄</i><strong>Projeto conceitual, sem ligação com a marca.</strong><i aria-hidden="true">❄</i><span>A marca aparece só para ilustrar o estudo.</span><i aria-hidden="true">❄</i><span>Site criado por Vitor Higino como estudo de design.</span><i aria-hidden="true">❄</i><span>Imagens geradas por IA. Marcas citadas pertencem aos seus donos.</span><i aria-hidden="true">❄</i></div><div class="faixa-grupo" aria-hidden="true"><img src="img/marca/logo-branco.svg" alt="Coca-Cola (conceito)"><i aria-hidden="true">❄</i><strong>Projeto conceitual, sem ligação com a marca.</strong><i aria-hidden="true">❄</i><span>A marca aparece só para ilustrar o estudo.</span><i aria-hidden="true">❄</i><span>Site criado por Vitor Higino como estudo de design.</span><i aria-hidden="true">❄</i><span>Imagens geradas por IA. Marcas citadas pertencem aos seus donos.</span><i aria-hidden="true">❄</i></div></div>
+    </footer>
+  </section>
+</main>
+
+
+
+<script>
+// O site só começa depois que a pessoa lê o aviso de protótipo não oficial.
+(function () {
+  var lista = ['https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js', 'js/hero.js', 'js/lata-arte.js', 'js/secoes.js'];
+  function proximo(i) { if (i >= lista.length) return; var s = document.createElement('script'); s.src = lista[i]; s.onload = s.onerror = function () { proximo(i + 1); }; document.body.appendChild(s); }
+  var bt = document.getElementById('aviso-ok'), caixa = document.querySelector('.aviso-entrada');
+  bt.focus();
+  bt.addEventListener('click', function () { caixa.remove(); proximo(0); });
+})();
+</script>
+</body>
+</html>
