@@ -12,9 +12,10 @@
   };
 
   async function montaLata({ base, logo, nome, fonte = 'script', largura = 0 }) {
+    const f = FONTES[fonte] || FONTES.sans;
     const [b, l] = await Promise.all([carrega(base), carrega(logo)]);
-    if (document.fonts) await document.fonts.ready;
-    const W = b.naturalWidth, H = b.naturalHeight, f = FONTES[fonte] || FONTES.sans;
+    if (document.fonts) { try { await document.fonts.load(f.css.replace('{px}', '80'), nome); } catch (e) {} await document.fonts.ready; }
+    const W = b.naturalWidth, H = b.naturalHeight;
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const c = cv.getContext('2d');
     c.drawImage(b, 0, 0, W, H);
