@@ -20,6 +20,12 @@
 .aviso-faixa .curto{display:none}
 @media (max-width:760px){.aviso-faixa .longo{display:none}.aviso-faixa .curto{display:inline}}
 .nav{top:30px}
+.aviso-fechar{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;border-radius:99px;padding:3px 10px 3px 12px;font:600 11.5px/1 "Satoshi",system-ui,sans-serif;cursor:pointer}
+.aviso-fechar:hover{background:#ffd400;color:#111;border-color:#ffd400}
+.aviso-fechar:focus-visible{outline:2px solid #ffd400;outline-offset:2px}
+@media (max-width:760px){.aviso-faixa{justify-content:flex-start}.aviso-fechar .rotulo{display:none}}
+html.sem-faixa .aviso-faixa{display:none}
+html.sem-faixa .nav{top:0}
 .aviso-entrada{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(10,4,5,.94);color:#fff;font-family:"Satoshi",system-ui,sans-serif}
 .aviso-caixa{max-width:560px;background:#171012;border:2px solid #ffd400;border-radius:18px;padding:30px 30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .aviso-selo{display:inline-block;background:#ffd400;color:#111;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
@@ -33,7 +39,10 @@
 </style>
 </head>
 <body class="carregando">
-<div class="aviso-faixa" role="note"><span class="longo"><b>Protótipo de estudo · não é o site oficial da Coca-Cola</b> · projeto conceitual de design, sem ligação com a marca</span><span class="curto"><b>Protótipo não oficial</b> · sem ligação com a marca</span></div>
+<div class="aviso-faixa" role="note"><span class="longo"><b>Protótipo de estudo · não é o site oficial da Coca-Cola</b> · projeto conceitual de design, sem ligação com a marca</span><span class="curto"><b>Protótipo não oficial</b> · sem ligação com a marca</span><button class="aviso-fechar" type="button" aria-label="Ocultar a faixa de aviso"><span class="rotulo">Ocultar</span> ✕</button></div>
+<script>/* faixa oculta continua oculta ao recarregar, só nesta aba (útil para gravar) */
+try{if(sessionStorage.getItem("semFaixa"))document.documentElement.classList.add("sem-faixa")}catch(e){}
+document.querySelector(".aviso-fechar").addEventListener("click",function(){document.documentElement.classList.add("sem-faixa");try{sessionStorage.setItem("semFaixa","1")}catch(e){}});</script>
 <div class="aviso-entrada" role="dialog" aria-modal="true" aria-labelledby="aviso-titulo">
   <div class="aviso-caixa">
     <span class="aviso-selo">Protótipo não oficial</span>
